@@ -966,6 +966,7 @@ function applyFocusStyles(){
   document.querySelectorAll('#cards-container .card').forEach((card,i)=>{
     if(i<CUSTOMERS.length) card.querySelectorAll('.num-input').forEach(inp=>{
       inp.addEventListener('focus',()=>{inp.style.borderColor=CUSTOMERS[i].color;});
+      inp.addEventListener('input',()=>{autoSave();});
       inp.addEventListener('blur',()=>{inp.style.borderColor=''; autoSave();});
     });
   });
