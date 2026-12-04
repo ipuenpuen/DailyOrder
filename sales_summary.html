@@ -650,7 +650,7 @@ function printTumBill(){
       .pm-month{background:#fff;border:1px solid #E4D9BE;border-radius:6px;margin-bottom:10px;overflow:hidden;}
       .pm-month>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:11px 15px;cursor:pointer;}
       .pm-month>summary::-webkit-details-marker{display:none;}
-      .pm-month>summary       .pm-month>summary       .pm-month>summary .m-meta .m-total{font-weight:600;color:#2A2620;}
+      .pm-month>summary .m-meta .m-total{font-weight:600;color:#2A2620;}
       .pm-month>summary .chevron{font-size:11px;color:#6B6455;transition:transform .15s;}
       .pm-month[open]>summary .chevron{transform:rotate(90deg);}
             .pm-week-row{display:grid;grid-template-columns:50% 1fr auto;gap:10px;align-items:center;padding:9px 15px;border-bottom:1px solid #F1EADA;}
@@ -710,6 +710,25 @@ function pmThDate(iso){
 }
 function pmFmt(n){ return (Number(n)||0).toLocaleString('th-TH'); }
 
+// ── วันที่จ่าย (เลือกได้ก่อนกดชำระ) ──
+function pmLocalToday(){ return new Date().toLocaleDateString('sv-SE'); }
+function pmShortDate(iso){
+  const[y,m,d]=iso.split('-').map(Number);
+  return `${d}/${m}/${(y+543).toString().slice(-2)}`;
+}
+function pmPayState(startKey){
+  const p=pmPayData[startKey];
+  const paid=!!(p && (p===true || p.paid));
+  const date=(p && typeof p==='object' && p.date) ? p.date : '';
+  return {paid,date};
+}
+function pmPayLineKey(startKey){ const s=pmPayState(startKey); return (s.paid?'1':'0')+'|'+s.date; }
+function pmPayDateHTML(startKey){
+  const s=pmPayState(startKey);
+  if(s.paid) return s.date ? `<span style="font-size:11px;color:#3F6B4A;">จ่ายเมื่อ ${pmShortDate(s.date)}</span>` : '';
+  return `<label style="font-size:11px;color:#6B6455;display:flex;align-items:center;gap:5px;margin-top:4px;">วันที่จ่าย <input type="date" class="pm-pay-date" value="${pmLocalToday()}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;border:1.5px solid #D9CFB5;border-radius:6px;padding:3px 6px;background:#fff;color:#2A2620;"/></label>`;
+}
+
 // compute baht for a week range from tum data
 function pmWeekBaht(startISO, endISO){
   let total=0;
@@ -756,6 +775,10 @@ function pmRender(){
       const isPaid=!!(p && (p===true || p.paid));
       btn.classList.toggle('paid',isPaid);
       btn.textContent=isPaid?'✓ ชำระแล้ว':'! ค้างชำระ';
+    });
+    container.querySelectorAll('.pm-paydate-line').forEach(el=>{
+      const k=pmPayLineKey(el.dataset.start);
+      if(el.dataset.key!==k){ el.dataset.key=k; el.innerHTML=pmPayDateHTML(el.dataset.start); }
     });
     // update unpaid labels per month
     container.querySelectorAll('.pm-month').forEach(card=>{
@@ -811,7 +834,7 @@ function pmRender(){
       const row=document.createElement('div');
       row.className='pm-week-row';
       row.innerHTML=`
-        <div class="pm-week-dates"><span class="wd-num">รอบ ${i+1}</span>${pmThDate(w.start)} – ${pmThDate(w.end)}</div>
+        <div class="pm-week-dates"><span class="wd-num">รอบ ${i+1}</span>${pmThDate(w.start)} – ${pmThDate(w.end)}<div class="pm-paydate-line" data-start="${w.start}" data-key="${pmPayLineKey(w.start)}">${pmPayDateHTML(w.start)}</div></div>
         <div class="pm-amount-row">
           <span class="pm-auto-amount">${pmFmt(amt)}</span>
           <span class="unit">บาท</span>
@@ -839,7 +862,8 @@ function pmRender(){
           // mark paid + push to ledger + save ledger entry ID
           const week=weeks.find(w=>w.start===startKey);
           const amt=week?pmWeekBaht(week.start,week.end):0;
-          const today=new Date().toISOString().slice(0,10);
+          const dateInp=row.querySelector('.pm-pay-date');
+          const payDate=(dateInp&&dateInp.value)||pmLocalToday();
           function shortThDate(iso){
             const[y,m,d]=iso.split('-').map(Number);
             return `${d}/${m}/${(y+543).toString().slice(-2)}`;
@@ -848,12 +872,12 @@ function pmRender(){
           const desc=`ตั้ม ${rangeLabel}`;
           const newRef=ledgerDb.ref('entries').push();
           newRef.set({
-            date: today, desc: desc,
+            date: payDate, desc: desc,
             type: 'income', method: 'cash',
             amount: amt, createdAt: Date.now()
           }).then(()=>{
             // save paid=true + ledger entry ID
-            payDb2.ref(`tum_payments/${startKey}`).set({paid:true, ledgerId:newRef.key});
+            payDb2.ref(`tum_payments/${startKey}`).set({paid:true, ledgerId:newRef.key, date:payDate});
           });
         } else {
           // unpay: delete ledger entry if exists
