@@ -172,14 +172,48 @@ input,select,button{min-height:34px!important}
 table td,table th{padding-top:.3rem!important;padding-bottom:.3rem!important}
 </style>
 <style>.card,.panel,.cust-section,.form-card,.retail-input-card,.txn-wrap,.history-scroll-wrap{box-shadow:0 1px 2px rgba(31,42,68,.06)}</style>
+<style>
+/* ===== ยอดตั้ม: ย่อให้เล็กลง ===== */
+body{padding:12px 12px 40px!important}
+.page-header{margin-bottom:6px!important}
+.page-header h1{font-size:20px!important}
+.sync-wrap{margin:10px 0 0!important}
+.month-selector{margin-bottom:8px!important}
+.month-btn{font-size:16px!important;padding:2px 12px!important;min-height:30px!important}
+.month-label-display{font-size:16px!important;min-width:150px!important}
+.main-grid{gap:14px!important}
+.panel-head{padding:7px 12px 6px!important}
+.panel-head h2{font-size:15px!important}
+.panel-head .rule{font-size:11px!important;margin-top:1px!important}
+thead th{padding:5px 4px!important;font-size:13px!important}
+td{padding:3px 4px!important}
+.entries-cell{padding:3px 4px!important}
+.entries-list{display:flex!important;flex-wrap:wrap;margin:0 0 3px 0!important;min-height:0!important;gap:3px!important}
+.entries-list:empty{display:none!important}
+.add-row{display:flex!important;gap:4px!important}
+.entry-chip{padding:1px 4px 1px 6px!important;font-size:13px!important}
+.entry-input{width:58px!important;min-height:28px!important;height:28px!important;padding:2px 4px!important;font-size:14px!important}
+.add-btn{min-height:28px!important;height:28px!important;padding:0 9px!important;font-size:15px!important}
+.day-cell{font-size:13px!important}
+.date-cell{font-size:17px!important}
+.total-cell,.hiw-cell{font-size:16px!important}
+.summary-bar{padding:8px 12px!important}
+.summary-bar h3{margin-bottom:6px!important}
+.sum-val{font-size:24px!important}
+.sum-label{font-size:12px!important;margin-bottom:2px!important}
+.sum-unit{font-size:12px!important;margin-top:1px!important}
+.reset-wrap{margin-top:10px!important}
+/* ===== ปุ่ม + แบบเบา ===== */
+.add-btn{background:transparent!important;color:#4A4F5E!important;border:1.5px solid #C8CFD8!important;border-radius:50%!important;width:26px!important;min-height:26px!important;height:26px!important;padding:0!important;font-size:16px!important;line-height:1!important;font-weight:600!important}
+.add-btn:hover{background:#1F2A44!important;color:#fff!important;border-color:#1F2A44!important}
+.entry-input{background:transparent!important;border:1.5px solid #D5DBE3!important;width:54px!important;height:26px!important;min-height:26px!important}
+.entry-input:focus{background:#fff!important;border-color:#1F2A44!important}
+.entry-input::placeholder{color:#A3ABB8}
+</style>
 </head>
 <body>
 <div class="page-header">
-  <h1>📊 ยอดตั้ม <span id="title-year">2569</span></h1>
-</div>
-
-<div class="sync-wrap">
-  <span class="sync-pill" id="sync-pill"><span class="sync-dot"></span><span id="sync-text">กำลังโหลดข้อมูล…</span></span>
+  <h1>ยอดตั้ม <span id="title-year">2569</span></h1>
 </div>
 
 <div class="month-selector">
@@ -189,8 +223,8 @@ table td,table th{padding-top:.3rem!important;padding-bottom:.3rem!important}
 </div>
 
 <div style="max-width:900px;margin:.6rem auto;padding:0 1rem;display:flex;justify-content:flex-end;gap:.5rem;">
-  <button onclick="openTumBillModal()" style="padding:.5rem 1.1rem;background:#1F2A44;color:#fff;border:none;border-radius:8px;font-family:'Sarabun',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;">🧾 ตัดบัญชี</button>
-  <button onclick="openPaymentModal()" style="padding:.5rem 1.1rem;background:#0F7B6C;color:#fff;border:none;border-radius:8px;font-family:'Sarabun',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;">💰 ติดตามชำระ</button>
+  <button onclick="openTumBillModal()" style="padding:.5rem 1.1rem;background:#1F2A44;color:#fff;border:none;border-radius:8px;font-family:'Sarabun',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;">ตัดบัญชี</button>
+  <button onclick="openPaymentModal()" style="padding:.5rem 1.1rem;background:#0F7B6C;color:#fff;border:none;border-radius:8px;font-family:'Sarabun',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;">ติดตามชำระ</button>
 </div>
 
 <!-- TUM BILL MODAL -->
@@ -209,7 +243,7 @@ table td,table th{padding-top:.3rem!important;padding-bottom:.3rem!important}
         <label style="font-size:.72rem;color:#6B7A8D;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">ถึงวันที่</label>
         <input type="date" id="tum-bill-to" style="width:100%;margin-top:.3rem;padding:.5rem .7rem;border:1.5px solid #D4DCE6;border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:.85rem;outline:none;"/>
       </div>
-      <button onclick="printTumBill()" style="width:100%;padding:.65rem;background:#1F2A44;color:#fff;border:none;border-radius:8px;font-family:'Sarabun',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;margin-top:.3rem;">🧾 พิมพ์บิล</button>
+      <button onclick="printTumBill()" style="width:100%;padding:.65rem;background:#1F2A44;color:#fff;border:none;border-radius:8px;font-family:'Sarabun',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;margin-top:.3rem;">พิมพ์บิล</button>
     </div>
   </div>
 </div>
@@ -222,7 +256,7 @@ table td,table th{padding-top:.3rem!important;padding-bottom:.3rem!important}
   <!-- 500g -->
   <div class="panel">
     <div class="panel-head amber">
-      <h2>🥟 ทอดมัน 500 g</h2>
+      <h2>ทอดมัน 500 g</h2>
       <div class="rule">16 แพค = 1 หิ้ว = 8 kg</div>
     </div>
     <table>
@@ -242,7 +276,7 @@ table td,table th{padding-top:.3rem!important;padding-bottom:.3rem!important}
   <!-- 250g -->
   <div class="panel">
     <div class="panel-head blue">
-      <h2>🥟 ทอดมัน 250 g</h2>
+      <h2>ทอดมัน 250 g</h2>
       <div class="rule">20 แพค = 1 หิ้ว = 5 kg</div>
     </div>
     <table>
@@ -258,6 +292,10 @@ table td,table th{padding-top:.3rem!important;padding-bottom:.3rem!important}
       </div>
     </div>
   </div>
+</div>
+
+<div class="sync-wrap">
+  <span class="sync-pill" id="sync-pill"><span class="sync-dot"></span><span id="sync-text">กำลังโหลดข้อมูล…</span></span>
 </div>
 
 <div class="reset-wrap">
