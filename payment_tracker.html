@@ -8,10 +8,10 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --bg:#F0F4F8;--paper:#fff;--ink:#1E2A38;--muted:#6B7A8D;
-  --rule:#D4DCE6;--accent:#3B7DD8;--accent-light:#E8F0FB;
-  --green:#27AE60;--green-light:#EFF8F2;
-  --red:#C0392B;--red-light:#FDF0F0;
+  --bg:#E3E7EC;--paper:#fff;--ink:#1E2A38;--muted:#6B7A8D;
+  --rule:#D4DCE6;--accent:#1F2A44;--accent-light:#ECEFF3;
+  --green:#0F7B6C;--green-light:#EFF8F2;
+  --red:#C0392B;--red-light:#FDECEA;
   --orange:#E67E22;--orange-light:#FEF5EC;
 }
 body{background:var(--bg);font-family:'Sarabun',sans-serif;color:var(--ink);min-height:100vh;padding:1.2rem 1rem 4rem;}
@@ -49,7 +49,7 @@ body{background:var(--bg);font-family:'Sarabun',sans-serif;color:var(--ink);min-
 .pay-type-btn.active-cash{border-color:var(--green);background:var(--green-light);color:var(--green);}
 .pay-type-btn.active-check{border-color:var(--accent);background:var(--accent-light);color:var(--accent);}
 .pay-amount-inp{font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:600;width:90px;padding:.28rem .5rem;border:1.5px solid var(--rule);border-radius:6px;color:var(--ink);outline:none;text-align:right;}
-.pay-amount-inp:focus,.pay-date-inp:focus{border-color:var(--accent);}
+.pay-amount-inp:focus{border-color:var(--accent);}
 .btn-save-pay{padding:.3rem .8rem;background:var(--accent);color:#fff;border:none;border-radius:6px;font-family:'Sarabun',sans-serif;font-size:.75rem;font-weight:700;cursor:pointer;}
 .btn-save-pay:hover{opacity:.85;}
 
@@ -61,6 +61,31 @@ body{background:var(--bg);font-family:'Sarabun',sans-serif;color:var(--ink);min-
 .btn-edit-pay{background:none;border:none;cursor:pointer;color:var(--muted);font-size:.68rem;text-decoration:underline;padding:0;}
 
 </style>
+<style>
+/* ===== รูปแบบใหม่ (ทดสอบ) ===== */
+:root{--bg:#E3E7EC;--paper:#fff;--ink:#1F2A44;--muted:#4A4F5E;--rule:#C8CFD8;--accent:#1F2A44;--accent-light:#FBF0D3;--green:#0B5E50;--green-light:#D8F0EA;--red:#9B1C12;--red-light:#FDECEA;--orange:#7A4E00;--orange-light:#FFEBC2}
+input,select,button{min-height:40px}
+input,select{border-radius:12px!important}
+body{font-size:16px}
+button{border-radius:10px}
+</style>
+<style>
+/* ===== กระทัดรัด ===== */
+body{font-size:15px!important}
+input,select,button{min-height:34px!important}
+.card,.add-card,.form-card,.panel,.cust-section,.list-wrap,.retail-input-card,.rt-summary{border-radius:12px!important}
+.add-card,.form-card{padding:.7rem .85rem!important;margin-bottom:.6rem!important}
+.field{margin-bottom:.45rem!important;gap:.12rem!important}
+.field input,.field select{padding:.3rem .5rem!important;font-size:.92rem!important}
+.item-row{padding:.4rem .8rem!important}
+.round-row{padding:.45rem .8rem!important}
+.cust-section{margin-bottom:.6rem!important}
+.add-btn,.modal-save{min-height:38px!important;padding:.4rem!important}
+.chip,.paytype-btn{min-height:32px!important;padding:.2rem .7rem!important}
+.btn-edit,.btn-del{min-height:30px!important}
+table td,table th{padding-top:.3rem!important;padding-bottom:.3rem!important}
+</style>
+<style>.card,.panel,.cust-section,.form-card,.retail-input-card,.txn-wrap,.history-scroll-wrap{box-shadow:0 1px 2px rgba(31,42,68,.06)}</style>
 </head>
 <body>
 <div class="page">
@@ -333,7 +358,7 @@ const dot = document.getElementById('sync-dot');
 
 onValue(ref(db,'wholesale'), snap=>{
   wsRecords = snap.val()||{};
-  dot.style.color='#27AE60'; dot.title='ซิงค์แล้ว';
+  dot.style.color='#0F7B6C'; dot.title='ซิงค์แล้ว';
   renderAll();
 }, ()=>{ dot.style.color='#C0392B'; dot.title='ออฟไลน์'; });
 
