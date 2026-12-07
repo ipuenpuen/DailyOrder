@@ -243,6 +243,13 @@ table td,table th{padding-top:.3rem!important;padding-bottom:.3rem!important}
 .toggle button{min-height:0!important;border-radius:0!important}
 </style>
 <style>.card,.panel,.cust-section,.form-card,.retail-input-card,.txn-wrap,.history-scroll-wrap{box-shadow:0 1px 2px rgba(31,42,68,.06)}</style>
+<style>
+/* ===== เดือน/ปี อยู่บรรทัดเดียวกับแท็บ ===== */
+.tabs .month-nav{margin:0 0 0 10px!important;gap:6px!important}
+.tabs .nav-btn{width:30px;height:30px;min-height:30px!important;padding:0}
+.tabs .all-btn{margin-left:0!important;padding:5px 12px!important;min-height:30px!important}
+.tabs.on-monthly .month-nav{display:none!important}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -254,12 +261,6 @@ table td,table th{padding-top:.3rem!important;padding-bottom:.3rem!important}
   <div class="tabs">
     <button class="tab-btn active" data-tab="entry">บันทึกรายการ</button>
     <button class="tab-btn" data-tab="monthly">สรุปรายเดือน</button>
-    <span class="conn-status" id="connStatus">กำลังเชื่อมต่อ...</span>
-  </div>
-
-  <!-- TAB 1: ENTRY -->
-  <div class="tab-panel active" id="tab-entry">
-
     <div class="month-nav">
       <button type="button" id="prevMonth" class="nav-btn" title="เดือนก่อนหน้า">‹</button>
       <select id="monthSelect" style="font-family:'Sarabun',sans-serif;font-size:.88rem;padding:.3rem .5rem;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer;"></select>
@@ -267,6 +268,11 @@ table td,table th{padding-top:.3rem!important;padding-bottom:.3rem!important}
       <button type="button" id="nextMonth" class="nav-btn" title="เดือนถัดไป">›</button>
       <button type="button" id="allMonthsBtn" class="all-btn">ดูทั้งหมด</button>
     </div>
+    <span class="conn-status" id="connStatus">กำลังเชื่อมต่อ...</span>
+  </div>
+
+  <!-- TAB 1: ENTRY -->
+  <div class="tab-panel active" id="tab-entry">
 
     <div class="summary">
       <div class="cell income">
@@ -506,6 +512,7 @@ document.querySelectorAll('.tab-btn').forEach(btn=>{
     document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
     btn.classList.add('active');
     $('tab-'+btn.dataset.tab).classList.add('active');
+    document.querySelector('.tabs').classList.toggle('on-monthly', btn.dataset.tab==='monthly');
     if(btn.dataset.tab === 'monthly') renderMonthly();
   });
 });
