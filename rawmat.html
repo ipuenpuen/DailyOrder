@@ -155,6 +155,14 @@ table td,table th{padding-top:.3rem!important;padding-bottom:.3rem!important}
 .kpi.dark{background:var(--navy);border-color:var(--navy);color:#fff}.kpi.dark span{color:#D9DCE6}
 .add-card,.list-wrap,.kpi{box-shadow:0 1px 2px rgba(31,42,68,.06)}
 .section-label{font-size:.75rem!important}
+
+/* ===== มือถือ: แก้ล้นขอบ ===== */
+.row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+.field{min-width:0!important}
+.field input,.field select{min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;-webkit-appearance:none;appearance:none}
+@media(max-width:600px){
+  .col-name,.col-period,.col-amount,.col-due{text-align:left!important}
+}
 </style>
 </head>
 <body>

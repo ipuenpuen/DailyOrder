@@ -248,7 +248,19 @@ table td,table th{padding-top:.3rem!important;padding-bottom:.3rem!important}
 <style>
 </style>
 <style>.card,.panel,.cust-section,.form-card,.retail-input-card,.txn-wrap,.history-scroll-wrap{box-shadow:0 1px 2px rgba(31,42,68,.06)}</style>
-<style>@media(min-width:761px){#restoreBtn{background:rgba(255,255,255,.06)!important;color:#D9DCE6!important;font-size:.9rem!important}#backupBtn{margin-top:auto!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font-size:.9rem!important}.mainnav>div{min-height:calc(100vh - 40px)}}</style>
+<style>@media(min-width:761px){#restoreBtn{background:rgba(255,255,255,.06)!important;color:#D9DCE6!important;font-size:.9rem!important}#backupBtn{margin-top:auto!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font-size:.9rem!important}.mainnav>div{min-height:calc(100vh - 40px)}}
+/* ===== มือถือ: แก้ล้นขอบ ===== */
+@media(max-width:600px){
+  .retail-top{flex-direction:column!important;gap:.45rem!important}
+  .rt-summary{flex-direction:row!important;justify-content:space-between!important;align-items:center!important;width:100%!important;min-width:0!important;padding:.4rem .8rem!important}
+  .retail-input-card{width:100%!important;flex:none!important;min-width:0!important;box-sizing:border-box}
+  .retail-kg-row{gap:.4rem!important}
+  .retail-name-inp{width:34%!important;min-width:0!important;box-sizing:border-box}
+  .retail-kg-inp{width:0!important;min-width:0!important;flex:1!important;box-sizing:border-box}
+  .btn-add-retail{flex:none!important}
+  .card:has(#badge_chaum){grid-column:1/-1!important}
+}
+</style>
 </head>
 <body>
 <!-- ── PIN LOCK ── -->
