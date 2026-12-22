@@ -260,6 +260,15 @@ table td,table th{padding-top:.3rem!important;padding-bottom:.3rem!important}
   .btn-add-retail{flex:none!important}
   .card:has(#badge_chaum){grid-column:1/-1!important}
 }
+
+/* ===== จอแคบ/จอตั้ง: แก้ล้นขอบ (ทุกขนาดจอ) ===== */
+.retail-input-card{min-width:0!important;box-sizing:border-box}
+.retail-kg-row{min-width:0}
+.retail-name-inp,.retail-kg-inp{min-width:0!important;box-sizing:border-box}
+.retail-name-inp{flex:0 1 130px}
+.btn-add-retail{flex:none!important}
+.card:has(#badge_chaum) div[style*="display:flex;gap:.5rem"]{flex-wrap:wrap!important}
+.card:has(#badge_chaum) div[style*="flex:1;display:flex;flex-direction:column"]{flex:1 1 150px!important;min-width:0!important}
 </style>
 </head>
 <body>
