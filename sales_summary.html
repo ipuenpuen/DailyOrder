@@ -210,6 +210,14 @@ td{padding:3px 4px!important}
 .entry-input:focus{background:#fff!important;border-color:#1F2A44!important}
 .entry-input::placeholder{color:#A3ABB8}
 </style>
+<style>
+/* ===== แบ่งตารางเป็น 2 ฝั่ง (1-15 / 16-สิ้นเดือน) ===== */
+.panel.wide{width:min(940px,100%)!important}
+.day-halves{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.day-halves table+table,.day-halves .half+.half{border-left:2px solid var(--border)}
+.day-halves .half{min-width:0}
+@media(max-width:760px){.day-halves{grid-template-columns:minmax(0,1fr)}.day-halves .half+.half{border-left:0;border-top:2px solid var(--border)}}
+</style>
 </head>
 <body>
 <div class="page-header">
@@ -254,15 +262,21 @@ td{padding:3px 4px!important}
 
 <div class="main-grid">
   <!-- 500g -->
-  <div class="panel">
+  <div class="panel wide">
     <div class="panel-head amber">
       <h2>ทอดมัน 500 g</h2>
       <div class="rule">16 แพค = 1 หิ้ว = 8 kg</div>
     </div>
-    <table>
-      <thead><tr><th>วัน</th><th>ที่</th><th>รายการแพค</th><th>รวม</th><th>หิ้ว</th></tr></thead>
-      <tbody id="body500"></tbody>
-    </table>
+    <div class="day-halves">
+      <div class="half"><table>
+        <thead><tr><th>วัน</th><th>ที่</th><th>รายการแพค</th><th>รวม</th><th>หิ้ว</th></tr></thead>
+        <tbody id="body500a"></tbody>
+      </table></div>
+      <div class="half"><table>
+        <thead><tr><th>วัน</th><th>ที่</th><th>รายการแพค</th><th>รวม</th><th>หิ้ว</th></tr></thead>
+        <tbody id="body500b"></tbody>
+      </table></div>
+    </div>
     <div class="summary-bar">
       <h3>สรุปยอด 500 g</h3>
       <div class="summary-items">
@@ -273,25 +287,6 @@ td{padding:3px 4px!important}
     </div>
   </div>
 
-  <!-- 250g -->
-  <div class="panel">
-    <div class="panel-head blue">
-      <h2>ทอดมัน 250 g</h2>
-      <div class="rule">20 แพค = 1 หิ้ว = 5 kg</div>
-    </div>
-    <table>
-      <thead><tr><th>วัน</th><th>ที่</th><th>รายการแพค</th><th>รวม</th><th>หิ้ว</th></tr></thead>
-      <tbody id="body250"></tbody>
-    </table>
-    <div class="summary-bar">
-      <h3>สรุปยอด 250 g</h3>
-      <div class="summary-items">
-        <div><div class="sum-label">รวมแพค</div><div class="sum-val amber" id="s250pkg">0</div><div class="sum-unit">แพค</div></div>
-        <div><div class="sum-label">รวมหิ้ว</div><div class="sum-val blue" id="s250hub">0</div><div class="sum-unit">หิ้ว</div></div>
-        <div><div class="sum-label">รวม kg</div><div class="sum-val" id="s250kg">0</div><div class="sum-unit">กิโลกรัม</div></div>
-      </div>
-    </div>
-  </div>
 </div>
 
 <div class="sync-wrap">
@@ -443,12 +438,12 @@ function renderRow(type, d) {
   recalc(type);
 }
 
-function buildTable(tbodyId, type) {
+function buildTable(tbodyId, type, from, to) {
   const tbody = document.getElementById(tbodyId);
   tbody.innerHTML = '';
-  const days = daysInMonth(currentYear, currentMonth);
+  const days = Math.min(to, daysInMonth(currentYear, currentMonth));
 
-  for (let d = 1; d <= days; d++) {
+  for (let d = from; d <= days; d++) {
     const date = new Date(currentYear, currentMonth, d);
     const dow  = date.getDay();
     const tr   = document.createElement('tr');
@@ -506,7 +501,7 @@ function buildTable(tbodyId, type) {
   });
 
   // แสดงข้อมูลเดิม (ถ้ามี) ของทุกวันทันทีหลังสร้างตาราง
-  for (let d = 1; d <= days; d++) {
+  for (let d = from; d <= days; d++) {
     renderRow(type, d);
   }
 }
@@ -525,8 +520,8 @@ function recalc(type) {
 
 function renderAll() {
   updateHeader();
-  buildTable('body500', '500');
-  buildTable('body250', '250');
+  buildTable('body500a', '500', 1, 15);
+  buildTable('body500b', '500', 16, 31);
 }
 
 document.getElementById('prev-btn').addEventListener('click', async () => {
@@ -541,7 +536,7 @@ document.getElementById('next-btn').addEventListener('click', async () => {
 });
 
 document.getElementById('reset-btn').addEventListener('click', async () => {
-  if (!confirm('ต้องการล้างข้อมูลทั้งหมดของเดือนนี้ (ทั้ง 500g และ 250g) ใช่หรือไม่? การกระทำนี้มีผลกับทุกคน')) return;
+  if (!confirm('ต้องการล้างข้อมูลทั้งหมดของเดือนนี้ ใช่หรือไม่? การกระทำนี้มีผลกับทุกคน')) return;
   const days = daysInMonth(currentYear, currentMonth);
   for (let d = 1; d <= days; d++) {
     delete data['500'][dayKey(d)];
