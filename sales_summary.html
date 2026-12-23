@@ -224,6 +224,13 @@ td{padding:3px 4px!important}
 .day-halves .entry-chip{font-size:12px!important}
 @media(max-width:520px){.day-halves{grid-template-columns:minmax(0,1fr)}.day-halves .half+.half{border-left:0;border-top:2px solid var(--border)}}
 </style>
+<style>
+/* ===== ความสูงแต่ละวันเท่ากัน ===== */
+.day-halves tbody tr{height:64px}
+.day-halves .entries-list{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;height:24px!important;min-height:24px!important;margin:0 0 3px 0!important;scrollbar-width:thin}
+.day-halves .entries-list:empty{display:flex!important}
+.day-halves .entry-chip{flex:none;white-space:nowrap}
+</style>
 </head>
 <body>
 <div class="page-header">
@@ -297,10 +304,6 @@ td{padding:3px 4px!important}
 
 <div class="sync-wrap">
   <span class="sync-pill" id="sync-pill"><span class="sync-dot"></span><span id="sync-text">กำลังโหลดข้อมูล…</span></span>
-</div>
-
-<div class="reset-wrap">
-  <button class="reset-btn" id="reset-btn">ล้างข้อมูลเดือนนี้ทั้งหมด</button>
 </div>
 
 <div class="page-footer" id="footer-txt">ระบบสรุปยอดขายทอดมัน (ข้อมูลใช้ร่วมกันทุกคน) · มิถุนายน พ.ศ. 2569</div>
@@ -539,17 +542,6 @@ document.getElementById('next-btn').addEventListener('click', async () => {
   currentMonth++;
   if (currentMonth > 11) { currentMonth = 0; currentYear++; }
   renderAll();
-});
-
-document.getElementById('reset-btn').addEventListener('click', async () => {
-  if (!confirm('ต้องการล้างข้อมูลทั้งหมดของเดือนนี้ ใช่หรือไม่? การกระทำนี้มีผลกับทุกคน')) return;
-  const days = daysInMonth(currentYear, currentMonth);
-  for (let d = 1; d <= days; d++) {
-    delete data['500'][dayKey(d)];
-    delete data['250'][dayKey(d)];
-  }
-  renderAll();
-  await saveData();
 });
 
 // Initial load
