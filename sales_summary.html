@@ -216,7 +216,13 @@ td{padding:3px 4px!important}
 .day-halves{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
 .day-halves table+table,.day-halves .half+.half{border-left:2px solid var(--border)}
 .day-halves .half{min-width:0}
-@media(max-width:760px){.day-halves{grid-template-columns:minmax(0,1fr)}.day-halves .half+.half{border-left:0;border-top:2px solid var(--border)}}
+.day-halves .day-cell,.day-halves .date-cell{width:24px!important}
+.day-halves .total-cell,.day-halves .hiw-cell{width:46px!important;font-size:15px!important}
+.day-halves td{padding-left:2px!important;padding-right:2px!important}
+.day-halves thead th{padding-left:2px!important;padding-right:2px!important;font-size:12px!important}
+.day-halves .entry-input{width:50px!important}
+.day-halves .entry-chip{font-size:12px!important}
+@media(max-width:520px){.day-halves{grid-template-columns:minmax(0,1fr)}.day-halves .half+.half{border-left:0;border-top:2px solid var(--border)}}
 </style>
 </head>
 <body>
