@@ -663,8 +663,7 @@ function printTumBill(){
   }
 
   const s500 = buildSection('500');
-  const s250 = buildSection('250');
-  const grandTotal = s500.total + s250.total;
+  const grandTotal = s500.total;
 
   const content = `
     <div style="font-family:'Sarabun',sans-serif;color:#1E2A38;">
@@ -674,7 +673,6 @@ function printTumBill(){
       <div style="border:1px solid #ccc;border-top:none;border-radius:0 0 6px 6px;padding:.7rem .8rem .8rem;">
         <p style="font-size:.75rem;color:#6B7A8D;margin-bottom:.8rem;">${fmtDate(from)} – ${fmtDate(to)}</p>
         ${s500.html}
-        ${s250.html}
         <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid #1F2A44;padding-top:.5rem;margin-top:.2rem;">
           <span style="font-size:1rem;font-weight:700;">รวมทั้งหมด</span>
           <span style="font-size:1.2rem;font-weight:700;">${grandTotal.toLocaleString()} บาท</span>
